@@ -9,19 +9,20 @@ fixture ingestion, and persistence schema are planned for Phase 2.
 
 ## Run the checks
 
-Use Python 3.12, the version exercised by GitHub Actions. Run from the repository root.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.14 or
+newer and [Python 3.15.3](https://www.python.org/downloads/release/python-3153/).
+Run these commands from the repository root. uv selects the interpreter pinned
+in `.python-version` and installs dependencies from `uv.lock`. If your uv
+release supports downloading 3.15.3, `uv python install` can install it for you.
 
 ```sh
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install ".[dev]"
-python -m ruff check .
-python -m ruff format --check .
-python -m pytest
+uv sync --locked
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest
 ```
 
-On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1`
-after creating the environment with `py -3.12 -m venv .venv`.
+GitHub Actions uses the same Python pin and locked dependencies.
 
 The smoke tests check package installation and SQLite availability. The
 [architecture decisions](docs/architecture.md) define the behavior for the first catalog slice.

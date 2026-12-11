@@ -6,4 +6,6 @@ Read the README and docs/architecture.md before changing the catalog.
 - Keep catalog and storage logic callable independently of the CLI.
 - Use synthetic metadata in tests and examples.
 - Record changes to asset identity, versioning, or provenance in the architecture document.
-- Run `python -m ruff check .`, `python -m ruff format --check .`, and `python -m pytest`.
+- Run `uv sync --locked` before checks.
+- Run `uv run --locked ruff check .`, `uv run --locked ruff format --check .`, and
+  `uv run --locked pytest`.
